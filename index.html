@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Luyện Sinh Lý Bệnh – 3 Bài Rối Loạn Chuyển Hóa & Cân Bằng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brandHomeBtn" class="brand" type="button" title="Về trang chủ">
+          <span class="brand-mark">SLB</span>
+          <span class="brand-text">
+            <strong>Sinh Lý Bệnh • 3 Bài Rối Loạn</strong>
+            <small>Ôn luyện &amp; Kiểm tra chống lụi chuẩn đề thi</small>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <button id="glossaryBtn" class="btn btn-ghost btn-sm" type="button">
+            Từ điển viết tắt
+          </button>
+          <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Đổi giao diện sáng tối">
+            Chế độ tối
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-container">
+      <!-- ==================== HOME / SETUP VIEW ==================== -->
+      <section id="homeView" class="view active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">90 câu hỏi phủ kín 100% slide 3 bài rối loạn</span>
+            <h1>Ôn luyện sâu &amp; Kiểm tra chống lụi</h1>
+            <p>
+              Bao gồm đầy đủ <strong>Glucid – Lipid – Protid</strong>, <strong>Nước – Điện giải</strong> và
+              <strong>Cân bằng Acid – Bazơ</strong>. Tự động xáo trộn câu hỏi lẫn phương án A/B/C/D,
+              giải thích cặn kẽ từng đáp án và ghi nhận cả những câu <em>"trúng lụi"</em> để ôn lại cho chắc.
+            </p>
+          </div>
+          <div class="stats-grid" id="homeStatsGrid">
+            <div class="stat-box">
+              <span class="stat-label">Tổng ngân hàng</span>
+              <strong class="stat-value" id="statTotal">90</strong>
+              <span class="stat-sub">30 câu / bài</span>
+            </div>
+            <div class="stat-box stat-success">
+              <span class="stat-label">Đã nắm vững</span>
+              <strong class="stat-value" id="statMastered">0</strong>
+              <span class="stat-sub">Đúng &amp; chắc chắn</span>
+            </div>
+            <div class="stat-box stat-warn">
+              <span class="stat-label">Cần ôn lại</span>
+              <strong class="stat-value" id="statReview">0</strong>
+              <span class="stat-sub">Sai hoặc trúng lụi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <!-- STEP 1: TOPIC SELECTION -->
+          <div class="panel">
+            <div class="panel-head">
+              <span class="step-badge">Bước 1</span>
+              <h2>Chọn nội dung ôn tập</h2>
+            </div>
+
+            <div class="topic-list" id="topicList">
+              <label class="topic-option selected" data-topic="all">
+                <input type="radio" name="topic" value="all" checked />
+                <div class="topic-body">
+                  <div class="topic-title-row">
+                    <strong>Tổng hợp cả 3 bài Rối loạn</strong>
+                    <span class="pill">90 câu</span>
+                  </div>
+                  <p>Đề trộn đầy đủ Glucid – Lipid – Protid, Nước – Điện giải và Acid – Bazơ giống cấu trúc thi hết môn.</p>
+                </div>
+              </label>
+
+              <label class="topic-option" data-topic="glucid-lipid-protid">
+                <input type="radio" name="topic" value="glucid-lipid-protid" />
+                <div class="topic-body">
+                  <div class="topic-title-row">
+                    <strong>Bài 1: Rối loạn chuyển hóa Glucid – Lipid – Protid</strong>
+                    <span class="pill">30 câu</span>
+                  </div>
+                  <p>Đường huyết, tiểu đường type 1 &amp; 2, 5 lớp Lipoprotein, 4 cơ chế tăng lipid máu, Albumin, Hồng cầu liềm &amp; Thalassemia.</p>
+                </div>
+              </label>
+
+              <div id="subtopicRow" class="subtopic-row hidden">
+                <span class="subtopic-label">Lọc sâu Bài 1:</span>
+                <div class="chip-group" id="subtopicChips">
+                  <button type="button" class="chip active" data-subtopic="all">Toàn bộ Bài 1 (30)</button>
+                  <button type="button" class="chip" data-subtopic="Glucid">Glucid (12)</button>
+                  <button type="button" class="chip" data-subtopic="Lipid">Lipid (11)</button>
+                  <button type="button" class="chip" data-subtopic="Protid">Protid (7)</button>
+                </div>
+              </div>
+
+              <label class="topic-option" data-topic="nuoc-dien-giai">
+                <input type="radio" name="topic" value="nuoc-dien-giai" />
+                <div class="topic-body">
+                  <div class="topic-title-row">
+                    <strong>Bài 2: Rối loạn cân bằng Nước – Điện giải</strong>
+                    <span class="pill">30 câu</span>
+                  </div>
+                  <p>Phân bố ngăn dịch, điều hòa khát &amp; ADH, giảm/tăng thể tích, 5 cơ chế gây phù, hạ/tăng Natri &amp; Kali máu.</p>
+                </div>
+              </label>
+
+              <label class="topic-option" data-topic="acid-bazo">
+                <input type="radio" name="topic" value="acid-bazo" />
+                <div class="topic-body">
+                  <div class="topic-title-row">
+                    <strong>Bài 3: Rối loạn cân bằng Acid – Bazơ</strong>
+                    <span class="pill">30 câu</span>
+                  </div>
+                  <p>Hệ đệm, Henderson – Hasselbalch, tính Khoảng trống Anion (AG), 4 rối loạn toan–kiềm và ca đọc khí máu động mạch.</p>
+                </div>
+              </label>
+
+              <label class="topic-option topic-review" data-topic="review">
+                <input type="radio" name="topic" value="review" />
+                <div class="topic-body">
+                  <div class="topic-title-row">
+                    <strong>Kho câu cần ôn lại (Sai &amp; Trúng lụi)</strong>
+                    <span class="pill pill-warn" id="reviewCountPill">0 câu</span>
+                  </div>
+                  <p>Tập trung xử lý riêng những câu cậu từng làm sai hoặc trả lời đúng nhưng ở mức "Phân vân / Đoán lụi".</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 2: MODE & SETTINGS -->
+          <div class="panel">
+            <div class="panel-head">
+              <span class="step-badge">Bước 2</span>
+              <h2>Chọn chế độ &amp; số câu</h2>
+            </div>
+
+            <div class="mode-cards">
+              <label class="mode-card selected" data-mode="practice">
+                <input type="radio" name="mode" value="practice" checked />
+                <div class="mode-header">
+                  <strong>Ôn luyện tức thì</strong>
+                  <span class="tag tag-teal">Khuyên dùng khi học</span>
+                </div>
+                <p>
+                  Trả lời xong hiện ngay <strong>giải thích đầy đủ + phân tích bẫy</strong>.
+                  Có bộ chọn <em>Độ chắc chắn</em> để phát hiện câu trúng lụi.
+                </p>
+              </label>
+
+              <label class="mode-card" data-mode="exam">
+                <input type="radio" name="mode" value="exam" />
+                <div class="mode-header">
+                  <strong>Thi thử bấm giờ</strong>
+                  <span class="tag tag-slate">Giả lập phòng thi</span>
+                </div>
+                <p>
+                  Không hiện đáp án trong lúc làm, có đồng hồ đếm ngược (50 giây/câu), cắm cờ câu khó và chấm điểm chi tiết cuối bài.
+                </p>
+              </label>
+            </div>
+
+            <div class="setting-block">
+              <label class="setting-label">Số lượng câu hỏi mỗi lượt</label>
+              <div class="chip-group" id="countChips">
+                <button type="button" class="chip" data-count="15">15 câu</button>
+                <button type="button" class="chip active" data-count="30">30 câu</button>
+                <button type="button" class="chip" data-count="all">Toàn bộ</button>
+              </div>
+              <p class="setting-hint" id="availableCountHint">Sẽ trộn ngẫu nhiên 30 câu từ 90 câu hiện có (cả câu hỏi và 4 đáp án A/B/C/D đều được xáo trộn).</p>
+            </div>
+
+            <div class="anti-guess-note">
+              <strong>Cơ chế chống lụi của bộ đề:</strong>
+              <ul>
+                <li>4 phương án có độ dài và sắc thái đồng đều, gài đúng các bẫy hay nhầm trong đề thi Y khoa.</li>
+                <li>Luôn xáo trộn vị trí đáp án A/B/C/D mỗi lần làm lại để tránh nhớ vẹt vị trí.</li>
+                <li>Ở chế độ Ôn luyện, câu nào cậu chọn <em>Phân vân</em> hoặc <em>Đoán lụi</em> (dù đúng) vẫn tự động lưu vào <strong>Kho cần ôn lại</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="start-actions">
+              <button id="startQuizBtn" class="btn btn-primary btn-lg" type="button">
+                Bắt đầu làm bài
+              </button>
+              <button id="resetProgressBtn" class="btn btn-ghost btn-sm" type="button">
+                Xóa tiến độ đã lưu
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QUIZ VIEW ==================== -->
+      <section id="quizView" class="view">
+        <div class="quiz-topbar">
+          <div class="quiz-meta-left">
+            <button id="exitQuizBtn" class="btn btn-ghost btn-sm" type="button">← Trang chủ</button>
+            <span class="quiz-mode-pill" id="quizModeBadge">Ôn luyện</span>
+            <span class="quiz-progress-text" id="quizProgressText">Câu 1 / 30</span>
+          </div>
+
+          <div class="quiz-meta-right">
+            <span id="examTimer" class="timer-pill hidden">25:00</span>
+            <button id="flagBtn" class="btn btn-ghost btn-sm" type="button" title="Đánh dấu xem lại (Phím F)">
+              Đánh dấu xem lại
+            </button>
+            <button id="toggleNavBtn" class="btn btn-ghost btn-sm" type="button">
+              Danh sách câu
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-main">
+            <article class="question-card">
+              <div class="question-badges" id="questionBadges"></div>
+              <h2 class="question-stem" id="questionStem"></h2>
+
+              <!-- Confidence selector (Practice mode only) -->
+              <div id="confidenceBar" class="confidence-bar">
+                <span class="confidence-label">Mức độ chắc chắn của cậu trước khi chọn:</span>
+                <div class="confidence-buttons" id="confidenceButtons">
+                  <button type="button" class="conf-btn active" data-conf="sure">Chắc chắn</button>
+                  <button type="button" class="conf-btn" data-conf="unsure">Phân vân</button>
+                  <button type="button" class="conf-btn" data-conf="guess">Đoán lụi</button>
+                </div>
+              </div>
+
+              <div class="options-list" id="optionsList"></div>
+
+              <!-- Immediate feedback (Practice mode) -->
+              <div id="explanationBox" class="explanation-box hidden">
+                <div class="exp-header" id="expHeader"></div>
+                <div class="exp-body">
+                  <div class="exp-section">
+                    <strong>Giải thích bản chất:</strong>
+                    <p id="expMainText"></p>
+                  </div>
+                  <div class="exp-section">
+                    <strong>Phân tích bẫy &amp; vì sao các đáp án khác sai:</strong>
+                    <p id="expDistractorText"></p>
+                  </div>
+                  <div class="exp-source" id="expSourceText"></div>
+                </div>
+              </div>
+
+              <div class="question-footer">
+                <button id="prevBtn" class="btn btn-ghost" type="button">← Câu trước</button>
+                <div class="footer-right">
+                  <button id="submitExamEarlyBtn" class="btn btn-outline hidden" type="button">Nộp bài ngay</button>
+                  <button id="nextBtn" class="btn btn-primary" type="button">Câu tiếp theo →</button>
+                </div>
+              </div>
+            </article>
+
+            <p class="shortcut-hint">
+              Phím tắt: <code>1</code>–<code>4</code> hoặc <code>A</code>–<code>D</code> chọn đáp án • <code>Enter</code> sang câu tiếp theo • <code>F</code> đánh dấu câu
+            </p>
+          </div>
+
+          <!-- Question Navigator Drawer/Sidebar -->
+          <aside id="navPanel" class="nav-panel">
+            <div class="nav-panel-head">
+              <strong>Bảng điều hướng câu hỏi</strong>
+              <button id="closeNavBtn" class="btn btn-ghost btn-xs mobile-only" type="button">Đóng</button>
+            </div>
+            <div class="nav-legend">
+              <span><i class="dot dot-current"></i> Đang làm</span>
+              <span><i class="dot dot-answered"></i> Đã chọn</span>
+              <span><i class="dot dot-correct"></i> Đúng</span>
+              <span><i class="dot dot-wrong"></i> Sai</span>
+              <span><i class="dot dot-flag"></i> Cắm cờ</span>
+            </div>
+            <div id="navGrid" class="nav-grid"></div>
+            <div class="nav-panel-foot">
+              <button id="finishQuizSideBtn" class="btn btn-primary btn-block" type="button">
+                Kết thúc &amp; Xem tổng kết
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== RESULT VIEW ==================== -->
+      <section id="resultView" class="view">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <div class="score-circle" id="scoreCircle">
+              <strong id="scoreTen">0.0</strong>
+              <span>/ 10 điểm</span>
+            </div>
+          </div>
+
+          <div class="result-summary">
+            <span class="eyebrow" id="resultModeTag">Kết quả ôn luyện</span>
+            <h2 id="resultHeadline">Tổng kết bài làm</h2>
+            <p id="resultSubline"></p>
+
+            <div class="result-kpis">
+              <div class="kpi kpi-green">
+                <span class="kpi-label">Đúng vững</span>
+                <strong id="kpiSureCorrect">0</strong>
+              </div>
+              <div class="kpi kpi-amber">
+                <span class="kpi-label">Trúng lụi / Phân vân</span>
+                <strong id="kpiLuckyCorrect">0</strong>
+              </div>
+              <div class="kpi kpi-red">
+                <span class="kpi-label">Làm sai / Bỏ trống</span>
+                <strong id="kpiWrong">0</strong>
+              </div>
+              <div class="kpi kpi-slate">
+                <span class="kpi-label">Thời gian</span>
+                <strong id="kpiDuration">00:00</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="retryWeakBtn" class="btn btn-primary" type="button">
+                Ôn lại ngay câu sai &amp; trúng lụi
+              </button>
+              <button id="retrySameBtn" class="btn btn-outline" type="button">
+                Làm đề mới cùng chủ đề
+              </button>
+              <button id="backHomeFromResultBtn" class="btn btn-ghost" type="button">
+                Về trang chủ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown by subtopic -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Phân tích độ nắm vững theo từng chuyên đề</h2>
+          </div>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+
+        <!-- Detailed Review -->
+        <div class="panel">
+          <div class="review-header">
+            <h2>Xem lại đáp án &amp; Giải thích chi tiết</h2>
+            <div class="chip-group" id="reviewFilterChips">
+              <button type="button" class="chip active" data-filter="all">Tất cả</button>
+              <button type="button" class="chip" data-filter="wrong">Chỉ câu sai</button>
+              <button type="button" class="chip" data-filter="lucky">Trúng lụi / Chưa vững</button>
+              <button type="button" class="chip" data-filter="flagged">Đã đánh dấu</button>
+            </div>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GLOSSARY MODAL -->
+  <div id="glossaryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="modal-backdrop" id="glossaryBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="glossaryTitle">Từ điển giải thích các từ viết tắt &amp; ký hiệu</h2>
+        <button id="closeGlossaryBtn" class="btn btn-ghost btn-sm" type="button">Đóng ✕</button>
+      </div>
+      <div class="modal-search-wrap">
+        <input id="glossarySearch" type="search" placeholder="Tìm nhanh từ viết tắt (ví dụ: GLUT4, LPL, SIADH, AG, HbF...)" />
+      </div>
+      <div id="glossaryBody" class="glossary-body"></div>
+    </div>
+  </div>
+
+  <!-- DATA FILES -->
+  <script src="data/questions-glucid-lipid-protid.js"></script>
+  <script src="data/questions-nuoc-dien-giai.js"></script>
+  <script src="data/questions-acid-bazo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
